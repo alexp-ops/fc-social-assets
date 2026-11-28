@@ -32,6 +32,7 @@
   --dot:#C6C6C6;
   --tile:rgba(27,27,27,.03);
   --agent-bg:rgba(255,255,255,.85);
+  --warn:#AD2522;
   --icon-filter:none;
   --logo-black:block;
   --logo-white:none;
@@ -56,6 +57,7 @@
     --dot:#333333;
     --tile:rgba(255,255,255,.055);
     --agent-bg:rgba(27,27,27,.88);
+    --warn:#F56154;
     --icon-filter:brightness(1.7);
     --logo-black:none;
     --logo-white:block;
@@ -78,6 +80,7 @@
   --dot:#333333;
   --tile:rgba(255,255,255,.055);
   --agent-bg:rgba(27,27,27,.88);
+  --warn:#F56154;
   --icon-filter:brightness(1.7);
   --logo-black:none;
   --logo-white:block;
@@ -172,6 +175,11 @@ h1{
 .card.soon .cbody{opacity:.6}
 .card.soon .thumb{filter:saturate(.9)}
 .card.soon .foot{color:var(--ink-3)}
+.card.noai .cbody{opacity:.78}
+.card.noai .thumb{filter:saturate(.25)}
+.card.noai .foot{color:var(--warn);font-weight:500}
+.gridnote{font-size:12.5px;line-height:1.6;color:var(--ink-2);margin:0 0 18px;max-width:68ch}
+.gridnote b{color:var(--ink);font-weight:600}
 .dot-live{width:6px;height:6px;border-radius:50%;background:var(--active);flex:0 0 auto}
 
 /* ---- brief view ---- */
@@ -179,7 +187,7 @@ h1{
 .back:hover{color:var(--brand)}
 .brief-head{padding-block:22px 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
 .sponsor{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
-.brief-head h1{font-size:clamp(26px,4.2vw,40px);margin:0 0 18px;max-width:17ch}
+.brief-head h1{font-size:clamp(24px,3.3vw,34px);margin:0 0 18px;max-width:26ch}
 .meta{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font-size:11.5px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-variant-numeric:tabular-nums}
 
@@ -361,20 +369,22 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
       <div class="rule"></div>
     </div>
 
+    <p class="gridnote"><b>Three of these briefs rule out AI in the execution</b> &mdash; Handsome Frank, HSBC and JBL say so in their own words. We have read all eighteen, and those three get no project here. A fourth, Cavalry by Canva, allows AI to explore but asks for the final craft in Cavalry. Knowing which brief you should not bring a tool to seems like the least we can do.</p>
+
     <div class="grid" id="grid"></div>
   </div>
 </section>
 
 <!-- ============ BRIEF ============ -->
-<section class="route" id="route-handsome-frank" hidden>
+<section class="route" id="route-suri" hidden>
   <div class="wrap">
     <a class="back" href="#briefs">&larr; All briefs</a>
 
     <div class="brief-head">
-      <p class="sponsor">Handsome Frank</p>
-      <h1>Make a dream client impossible to ignore.</h1>
+      <p class="sponsor">SURI</p>
+      <h1>Turn old toothbrush heads into a brand new SURI product that gets design-minded audiences to discover and buy.</h1>
       <div class="meta">
-        <span class="chip">Deadline 11 March 2027, 17:00 GMT</span>
+        <span class="chip">Deadline 11 March 2027, 5pm GMT</span>
         <span class="chip">&pound;15, or free with a short survey</span>
         <span class="chip">Teams of up to five</span>
         <span class="chip">18+, students and emerging creatives</span>
@@ -390,14 +400,14 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 
         <article class="doc">
           <div class="doc-top">
-            <span class="fn">Handsome Frank &mdash; New Blood Awards 2027 brief</span>
+            <span class="fn">NBA27-SURI &mdash; New Blood Awards 2027 brief</span>
             <span class="pg">PDF &middot; dandad.org</span>
           </div>
           <div class="doc-body">
-            <h2>Create a bespoke package that makes a dream client impossible to ignore.</h2>
-            <p>Set by Handsome Frank, an illustration agency, for the New Blood Awards 2027.</p>
+            <h2>Turn old toothbrush heads into a brand new SURI product that gets design-minded audiences to discover and buy.</h2>
+            <p>Set by SURI for the New Blood Awards 2027.</p>
             <div class="doc-rule"></div>
-            <p class="q">The brief itself, including the client, the deliverables and the judging criteria, opens from D&amp;AD below. We do not paraphrase it here, because paraphrasing it is the thing this page exists to avoid.</p>
+            <p class="q">The brief itself opens from D&amp;AD below: the backstory, the material you have to work in, what to present and what they are judging. We do not paraphrase any of it here, because paraphrasing it is the thing this page exists to avoid.</p>
           </div>
           <div class="doc-foot">
             <p>Briefs are hosted by D&amp;AD and need a free D&amp;AD account to download. First Concepts does not host or reproduce brief content.</p>
@@ -422,19 +432,19 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
             </div>
             <div class="file">
               <span class="ic"><img src="assets/icon-text-16-default.svg" alt=""></span>
-              <span class="tx"><b>The client</b><span>One empty text block.</span></span>
-            </div>
-            <div class="file">
-              <span class="ic"><img src="assets/icon-picture-default.svg" alt=""></span>
-              <span class="tx"><b>Their work</b><span>An empty gallery.</span></span>
+              <span class="tx"><b>SURI's range</b><span>An empty gallery. What the new product has to sit beside.</span></span>
             </div>
             <div class="file">
               <span class="ic"><img src="assets/icon-picture-default.svg" alt=""></span>
               <span class="tx"><b>Reference</b><span>An empty gallery. Save into it with the extension.</span></span>
             </div>
             <div class="file">
+              <span class="ic"><img src="assets/icon-text-16-default.svg" alt=""></span>
+              <span class="tx"><b>Research and insight</b><span>An empty text block. The submission asks for this as well as the design.</span></span>
+            </div>
+            <div class="file">
               <span class="ic"><img src="assets/icon-zone-canvas-16-default.svg" alt=""></span>
-              <span class="tx"><b>The package</b><span>A zone. Where the deliverable gets built.</span></span>
+              <span class="tx"><b>The product</b><span>A zone. Where the concept and the mock-ups get built.</span></span>
             </div>
           </div>
 
@@ -445,7 +455,7 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
           </div>
 
           <div class="panel-foot">
-            <a class="btn" href="#handsome-frank-project">Open in First Concepts</a>
+            <a class="btn" href="#suri-project">Open in First Concepts</a>
             <p class="btn-note">Opens the project as it would land. Prototype, so nothing saves.</p>
           </div>
         </div>
@@ -455,10 +465,10 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 </section>
 
 <!-- ============ PROJECT ============ -->
-<section class="route" id="route-handsome-frank-project" hidden>
+<section class="route" id="route-suri-project" hidden>
   <div class="proj-bar">
-    <a class="bk" href="#handsome-frank">&larr; Brief</a>
-    <span class="pname">Dream client package</span>
+    <a class="bk" href="#suri">&larr; Brief</a>
+    <span class="pname">A new product from recycled brush heads</span>
     <div class="right">
       <button class="ghost" id="dockbtn" aria-expanded="true" aria-controls="dock">Hide brief</button>
     </div>
@@ -468,13 +478,8 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
     <div class="canvas">
       <div class="board">
 
-        <div class="blk blk-text">
-          <div class="bh"><span class="ic"><img src="assets/icon-text-16-default.svg" alt=""></span><span class="lb">The client</span></div>
-          <div class="bb">Type here&hellip;</div>
-        </div>
-
         <div class="blk blk-img">
-          <div class="bh"><span class="ic"><img src="assets/icon-picture-default.svg" alt=""></span><span class="lb">Their work</span></div>
+          <div class="bh"><span class="ic"><img src="assets/icon-picture-default.svg" alt=""></span><span class="lb">SURI's range</span></div>
           <div class="bb"><em>Empty gallery</em></div>
         </div>
 
@@ -483,10 +488,15 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
           <div class="bb"><em>Empty gallery</em></div>
         </div>
 
+        <div class="blk blk-text">
+          <div class="bh"><span class="ic"><img src="assets/icon-text-16-default.svg" alt=""></span><span class="lb">Research and insight</span></div>
+          <div class="bb">Type here&hellip;</div>
+        </div>
+
         <div class="blk blk-zone">
-          <div class="bh"><span class="ic"><img src="assets/icon-zone-canvas-16-default.svg" alt=""></span><span class="lb">The package</span></div>
+          <div class="bh"><span class="ic"><img src="assets/icon-zone-canvas-16-default.svg" alt=""></span><span class="lb">The product</span></div>
           <div class="bb">
-            <h4>The package</h4>
+            <h4>The product</h4>
             <div class="ztiles">
               <span class="ztile"><img src="assets/zone-tile-icon-text-24-default.svg" alt=""></span>
               <span class="ztile"><img src="assets/zone-tile-icon-gallery-24-default.svg" alt=""></span>
@@ -517,8 +527,8 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
     <aside class="dock" id="dock">
       <div class="dock-top"><span class="t">The brief</span></div>
       <div class="dock-body">
-        <h5>Create a bespoke package that makes a dream client impossible to ignore.</h5>
-        <p class="lead">Set by Handsome Frank, an illustration agency, for the New Blood Awards 2027.</p>
+        <h5>Turn old toothbrush heads into a brand new SURI product that gets design-minded audiences to discover and buy.</h5>
+        <p class="lead">Set by SURI for the New Blood Awards 2027.</p>
         <p>The brief itself opens from D&amp;AD, whole, in the format they published it. Nothing here paraphrases it.</p>
         <p class="dock-note">This panel is open the moment the project opens and stays for the whole project. The brief is never rewritten into blocks on the canvas.</p>
       </div>
@@ -543,25 +553,27 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
   var INK=["#1B1B1B","#F1F1ED"], PAPER=["#E4E4DE","#121212"], SLATE=["#2E2E2E","#F1F1ED"],
       BLUE=["#1C3AA2","#FFFFFF"], RED=["#D9312D","#FFFFFF"], YEL=["#FACB29","#211201"], PUR=["#4C00AE","#F0EFFF"];
 
+  // Sponsor and brief line are D&AD's own listing text, taken verbatim.
+  // ai:"none" = the brief rules out AI in the execution. ai:"explore" = AI to explore, craft the final elsewhere.
   var BRIEFS = [
-    {s:"Handsome Frank", k:INK, t:"Create a bespoke package that makes a dream client impossible to ignore.", id:"handsome-frank"},
-    {s:"21Grams", k:RED, t:"Help boys aged 11 to 17 recognise harmful content at the source, before it shapes their ideas about masculinity."},
-    {s:"Bupa", k:BLUE, t:"Get 25 to 35 year olds acting early on mental health, so it becomes a habit rather than an emergency."},
-    {s:"Carrefour", k:PAPER, t:"Design-led experiences that improve the in-store experience for over-65s."},
-    {s:"Cavalry by Canva", k:SLATE, t:"Build a system that can generate thousands of personal calls to action."},
-    {s:"Dirt is Good \u00d7 Arsenal", k:RED, t:"Turn Arsenal's season finale into a cultural moment."},
-    {s:"Elevit", k:PAPER, t:"Use design to inform and enlighten people through fertility and pregnancy journeys."},
-    {s:"Emina", k:PUR, t:"Bring Made to Explore to life so 13 to 19 year old girls proudly choose the brand."},
-    {s:"Global \u00d7 \u0160koda", k:BLUE, t:"Turn smart, spacious and stylish features into household knowledge for middle-income families."},
-    {s:"HSBC", k:PAPER, t:"Inspire globally connected entrepreneurs to make their next leap, using human creativity."},
-    {s:"Huggies", k:YEL, t:"Show parents why Little Movers 360 keeps up with babies who will not keep still."},
-    {s:"JBL", k:INK, t:"Make JBL shout-worthy by showing that bigger occasions deserve bigger sound."},
-    {s:"Monotype \u00d7 adidas", k:PAPER, t:"A typography brief. Details to come from D&AD."},
-    {s:"MSC Cruises", k:BLUE, t:"Enhance the journey from purchase to sail so under-40s book their first cruise."},
-    {s:"Snickers", k:YEL, t:"Make Snickers the snack under-35s reach for when hangry hits."},
-    {s:"Suno", k:PUR, t:"Make Suno the place 16 to 24 year olds go to play with music and turn ideas into shareable songs."},
-    {s:"SURI", k:PAPER, t:"Turn old toothbrush heads into a new product that design-minded audiences will discover and buy."},
-    {s:"Wise", k:SLATE, t:"Make Wise the first account international students open, centred on their home currency."}
+    {s:"SURI", k:INK, id:"suri", t:"Turn old toothbrush heads into a brand new SURI product that gets design-minded audiences to discover and buy."},
+    {s:"21GRAMS", k:RED, t:"Create a campaign or experience that helps boys aged 11-17 recognise harmful content at the source, before it shapes their ideas about masculinity."},
+    {s:"Bupa", k:BLUE, t:"Make mental health a habit, not an emergency. Get 25 to 35s acting early with Bupa Mindplace."},
+    {s:"Carrefour", k:PAPER, t:"Create design-led experiences that engage and improve the in-store experience for the over 65s."},
+    {s:"Cavalry by Canva", k:SLATE, ai:"explore", t:"Nobody acts on a generic ask. Build a Cavalry system that becomes thousands of personal ones."},
+    {s:"Dirt is Good x Arsenal", k:RED, t:"Dirt is Good, whatever the scoreline. Turn Arsenal's season finale into Persil's cultural moment."},
+    {s:"Elevit", k:PAPER, t:"Use design to inform, educate and enlighten those throughout their fertility and pregnancy journeys."},
+    {s:"Emina", k:PUR, t:"Bring Emina\u2019s \u201cMade to Explore\u201d brand strategy to life in a way that makes 13-19 year old girls proudly choose the brand."},
+    {s:"Global x Skoda", k:BLUE, t:"Turn \u0160koda\u2019s smart, spacious and stylish features into household knowledge for middle income families."},
+    {s:"Handsome Frank", k:PAPER, ai:"none", t:"Create a bespoke package that makes your dream client impossible to ignore you."},
+    {s:"HSBC", k:SLATE, ai:"none", t:"Inspire globally connected entrepreneurs to make their next leap with HSBC, using human creativity."},
+    {s:"Huggies", k:YEL, t:"Babies don't do keeping still. Show parents why Little Movers 360 is the diaper that keeps up."},
+    {s:"JBL", k:PAPER, ai:"none", t:"Turn JBL into a shout-worthy brand by showcasing bigger occasions deserve bigger sound."},
+    {s:"Monotype x adidas", k:INK, t:"Give a national football team a typeface fans can feel."},
+    {s:"MSC Cruises", k:BLUE, t:"Enhance the journey from purchase to sail with something new that makes under 40s want to book their first cruise."},
+    {s:"Snickers", k:YEL, t:"Hangry is a whole personality. Make Snickers the snack under 35s reach for the moment hunger hits."},
+    {s:"Suno", k:PUR, t:"Make Suno the place 16 to 24s go to play with music and turn their ideas into songs they'll share."},
+    {s:"Wise", k:PAPER, t:"Your money, your home currency, your rules. Make Wise the first account international students open."}
   ];
 
   var grid = document.getElementById('grid');
@@ -569,15 +581,18 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
   for (var i=0;i<BRIEFS.length;i++){
     var b = BRIEFS[i];
     var live = !!b.id;
-    html += '<' + (live ? 'a href="#'+b.id+'"' : 'div') + ' class="card '+(live?'live':'soon')+'">'
+    var cls = live ? 'live' : (b.ai === 'none' ? 'noai' : 'soon');
+    var foot = live ? '<span class="dot-live"></span>Open the brief'
+      : b.ai === 'none' ? 'This brief rules out AI. No project offered.'
+      : b.ai === 'explore' ? 'AI to explore only. Final craft in Cavalry.'
+      : 'Not built yet';
+    html += '<' + (live ? 'a href="#'+b.id+'"' : 'div') + ' class="card '+cls+'">'
       + '<div class="thumb" style="--t:'+b.k[0]+';--tf:'+b.k[1]+'"><span>'+b.s+'</span></div>'
       + '<div class="cbody">'
       + '<div class="hd"><span class="ic"><img src="assets/icon-shot-16x9-default.svg" alt=""></span>'
       + '<span class="nm">'+b.s+'</span></div>'
       + '<p>'+b.t+'</p>'
-      + '<div class="foot">'
-      + (live ? '<span class="dot-live"></span>Open the brief' : 'Not built yet')
-      + '</div>'
+      + '<div class="foot">' + foot + '</div>'
       + '</div>'
       + '</' + (live ? 'a' : 'div') + '>';
   }
@@ -593,7 +608,7 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
   }catch(e){}
 
   // routing
-  var ROUTES = ['briefs','handsome-frank','handsome-frank-project'];
+  var ROUTES = ['briefs','suri','suri-project'];
   function show(){
     var h = (location.hash || '#briefs').slice(1);
     if (ROUTES.indexOf(h) === -1) h = 'briefs';
