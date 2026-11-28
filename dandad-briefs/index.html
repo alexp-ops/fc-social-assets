@@ -30,6 +30,7 @@
   --on-inverted:#FFFFFF;
   --dot:#C6C6C6;
   --tile:rgba(27,27,27,.03);
+  --tile-2:rgba(27,27,27,.06);
   --agent-bg:rgba(255,255,255,.85);
   --warn:#AD2522;
   /* D&AD New Blood 2027 accent, sampled from dandad.org. Marks what belongs to the awards,
@@ -59,6 +60,7 @@
     --on-inverted:#121212;
     --dot:#333333;
     --tile:rgba(255,255,255,.055);
+    --tile-2:rgba(255,255,255,.1);
     --agent-bg:rgba(27,27,27,.88);
     --warn:#F56154;
     --icon-filter:invert(1) brightness(1.15);
@@ -82,6 +84,7 @@
   --on-inverted:#121212;
   --dot:#333333;
   --tile:rgba(255,255,255,.055);
+  --tile-2:rgba(255,255,255,.1);
   --agent-bg:rgba(27,27,27,.88);
   --warn:#F56154;
   --icon-filter:invert(1) brightness(1.15);
@@ -296,16 +299,25 @@ h1{
 .ztile{aspect-ratio:1;border-radius:4px;background:var(--tile);display:grid;place-items:center}
 .ztile img{width:24px;height:24px;filter:var(--icon-filter)}
 .agentwrap{position:sticky;bottom:16px;display:flex;justify-content:center;margin-top:auto;padding-top:34px;pointer-events:none}
-/* The agent box is the product's own, rebuilt 1:1 from src/launch/ui/AgentBox.tsx
-   (FC Design System Web, page "4. Bottom Panel", resting state, node 4739:9981):
-   500px wide, radius 20, Tool Bar then Prompt Box. Nothing here is approximated.
-   The thread message above it is NOT from the design system -- the thread state
-   (node 4957:15912) has not been built yet, so it is drawn as a plain card. */
+/* The agent panel is the product's own, rebuilt 1:1 from the FC Design System (Web),
+   page "4. Bottom Panel", thread state, node 4957:15912 -- the same frame
+   src/launch/ui/AgentThread.tsx is built from. Panel 500 wide, radius 20:
+   Tool Bar, divider, the scroll rail and bottom-aligned items, then the Prompt Box.
+   The reply and its controls row are AgentReply. Nothing here is approximated. */
 .agentcol{width:min(500px,100%);pointer-events:auto}
-.thread-msg{display:flex;gap:9px;align-items:flex-start;margin:0 0 10px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(27,27,27,.05)}
-.thread-msg .orb{margin-top:3px}
-.thread-msg p{margin:0;font-size:12px;line-height:18px;color:var(--ink)}
-.agent{background:var(--agent-bg);-webkit-backdrop-filter:blur(100px);backdrop-filter:blur(100px);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 24px rgba(27,27,27,.03);overflow:hidden}
+.agent{background:var(--agent-bg);-webkit-backdrop-filter:blur(100px);backdrop-filter:blur(100px);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 24px rgba(27,27,27,.03);overflow:hidden;display:flex;flex-direction:column}
+.agent-div{height:1px;background:var(--line);flex-shrink:0}
+.agent-items{display:flex;min-height:0}
+.agent-scroll{width:8px;display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.agent-scroll i{width:4px;height:40px;border-radius:4px;background:var(--tile-2)}
+.agent-list{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:16px 16px 16px 8px}
+.reply{display:flex;flex-direction:column;gap:8px}
+.reply p{margin:0;font-size:12px;line-height:18px;color:var(--ink);max-width:383px}
+.reply .ctr{display:flex;align-items:center;gap:8px}
+.ibs{display:flex;align-items:center;gap:2px}
+.ib{width:20px;height:20px;border-radius:8px;display:grid;place-items:center}
+.ib img{width:14px;height:14px;filter:var(--icon-filter)}
+.reply .tm{font-size:10px;line-height:12px;font-weight:450;color:var(--ink-3);white-space:nowrap}
 .agent-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;overflow:hidden}
 .agent-tools .orbbox{width:28px;height:28px;display:grid;place-items:center;flex:0 0 auto}
 .agent-tools .orbbox img{width:24px;height:24px}
@@ -560,14 +572,20 @@ footer .inl{border-bottom:0;padding-bottom:0}
 
       <div class="agentwrap">
         <div class="agentcol">
-          <div class="thread-msg">
-            <span class="orb" aria-hidden="true"></span>
-            <p>I have the brief open. You have read it. Which part do you keep coming back to?</p>
-          </div>
           <div class="agent">
             <div class="agent-tools">
               <span class="orbbox"><img src="assets/dots-orb.svg" alt=""></span>
               <div class="tools"><span class="tc"><span class="tb"><img src="assets/tool-frame.svg" alt=""></span><img class="chev" src="assets/down-small.svg" alt=""></span><span class="tc"><span class="tb"><img src="assets/tool-character.svg" alt=""></span><img class="chev" src="assets/down-small.svg" alt=""></span><span class="tc"><span class="tb"><img src="assets/tool-style.svg" alt=""></span><img class="chev" src="assets/down-small.svg" alt=""></span><span class="tc"><span class="tb"><img src="assets/tool-canvas.svg" alt=""></span><img class="chev" src="assets/down-small.svg" alt=""></span><span class="tc"><span class="tb"><img src="assets/tool-text.svg" alt=""></span></span><span class="tc on"><span class="tb"><img src="assets/tool-selector.svg" alt=""></span><img class="chev" src="assets/down-small.svg" alt=""></span>
+              </div>
+            </div>
+            <div class="agent-div"></div>
+            <div class="agent-items">
+              <div class="agent-scroll"><i></i></div>
+              <div class="agent-list">
+                <div class="reply">
+                  <p>I have the brief open. You have read it. Which part do you keep coming back to?</p>
+                  <div class="ctr"><span class="ibs"><span class="ib"><img src="assets/copy.svg" alt=""></span><span class="ib"><img src="assets/thumb-up-filled.svg" alt=""></span><span class="ib"><img src="assets/thumb-down.svg" alt=""></span><span class="ib"><img src="assets/again.svg" alt=""></span></span><span class="tm">Just now</span></div>
+                </div>
               </div>
             </div>
             <div class="agent-prompt">
