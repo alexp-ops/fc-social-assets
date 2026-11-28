@@ -33,6 +33,10 @@
   --tile:rgba(27,27,27,.03);
   --agent-bg:rgba(255,255,255,.85);
   --warn:#AD2522;
+  /* D&AD New Blood 2027 accent, sampled from dandad.org. Marks what belongs to the awards,
+     never to us: purple stays First Concepts. */
+  --nb:#FFC700;
+  --nb-ink:#161616;
   --icon-filter:none;
   --logo-black:block;
   --logo-white:none;
@@ -113,7 +117,7 @@ header.bar{
 .logo img.b{display:var(--logo-black)}
 .logo img.w{display:var(--logo-white)}
 .bar-div{width:1px;height:18px;background:var(--line);flex:0 0 auto}
-.bar-title{font-size:13px;font-weight:500;letter-spacing:-0.1px}
+.bar-title{font-size:12px;font-weight:600;letter-spacing:-0.1px;background:var(--nb);color:var(--nb-ink);border-radius:999px;padding:5px 12px;line-height:1.3}
 .bar-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .count{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .count b{color:var(--ink);font-weight:600}
@@ -124,7 +128,15 @@ header.bar{
 
 /* hero */
 .hero{padding-block:56px 36px;max-width:720px}
-.eyebrow{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink-3);margin:0 0 18px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink-3);margin:0 0 18px;display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--nb);flex:0 0 auto}
+.attrib{background:var(--surface-2);border-bottom:1px solid var(--line)}
+.attrib-in{display:flex;align-items:flex-start;gap:9px;padding-block:9px}
+.nbdot{width:9px;height:9px;border-radius:50%;background:var(--nb);flex:0 0 auto;margin-top:4px}
+.attrib p{margin:0;font-size:11.5px;line-height:1.6;color:var(--ink-2)}
+.attrib strong{color:var(--ink);font-weight:600}
+.attrib a{color:var(--brand);text-decoration:none;white-space:nowrap}
+.attrib a:hover{text-decoration:underline}
 h1{
   font-family:var(--font-idea);font-weight:400;
   font-size:clamp(34px,6vw,58px);line-height:1.06;letter-spacing:-0.5px;
@@ -336,6 +348,13 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
     </div>
   </div>
 </header>
+
+<div class="attrib">
+  <div class="wrap attrib-in">
+    <span class="nbdot" aria-hidden="true"></span>
+    <p>Every brief, deadline and line of brief copy on this page belongs to the <strong>D&amp;AD New Blood Awards 2027</strong> and is quoted from dandad.org. First Concepts is not affiliated with D&amp;AD, and this page is a proposal rather than anything either organisation has agreed. <a href="https://www.dandad.org/awards/new-blood-awards/briefs-2027" target="_blank" rel="noopener">The briefs at dandad.org &rarr;</a></p>
+  </div>
+</div>
 
 <main>
 
