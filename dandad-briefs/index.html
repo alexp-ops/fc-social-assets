@@ -179,15 +179,13 @@ h1{
 .card.open .chev{transform:rotate(180deg)}
 /* expanded: what the project actually contains, then the way in */
 .card-bd{border-top:1px solid var(--line);padding:13px 13px 14px}
-.proj-t{font-size:10.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-3);margin:0 0 11px}
-.proj-l{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:9px}
-.proj-l li{display:flex;gap:8px;align-items:flex-start}
-.proj-l .ic{width:18px;height:18px;display:grid;place-items:center;flex:0 0 auto}
-.proj-l .ic img{width:14px;height:14px;filter:var(--icon-filter)}
-.proj-l .d{min-width:0}
-.proj-l b{font-size:12.5px;font-weight:500;color:var(--ink);display:block}
-.proj-l span{font-size:11.5px;line-height:1.45;color:var(--ink-3);display:block;margin-top:1px}
-.noproj{font-size:12.5px;line-height:1.55;color:var(--ink-2);margin:0 0 13px}
+.gtb{margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:9px}
+.gtb>div{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:baseline}
+.gtb dt{font-size:9.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--brand)}
+.gtb dd{margin:0;font-size:12.5px;line-height:1.45;color:var(--ink)}
+.opens{font-size:11.5px;line-height:1.5;color:var(--ink-3);margin:0 0 13px;padding-top:11px;border-top:1px solid var(--line)}
+.opens b{color:var(--warn);font-weight:600}
+.noproj{font-size:12px;line-height:1.5;color:var(--ink-3);margin:0 0 13px;padding-top:11px;border-top:1px solid var(--line)}
 .noproj b{color:var(--warn);font-weight:600}
 .card-ft{display:flex;flex-direction:column;gap:8px}
 .lnk{font-size:11.5px;line-height:1.4;color:var(--ink-3);text-decoration:none;text-align:center}
@@ -556,34 +554,89 @@ footer .inl{border-bottom:0;padding-bottom:0}
   ];
 
 
+  // D&AD's own Get / To / By from each brief PDF, verbatim. This is the brief's own
+  // one-line statement of the task, not our paraphrase of it.
+  var GTB = {
+    "21grams":["Boys aged 11-17 whose ideas about masculinity are being shaped by the content consumption",
+      "Recognise harmful content at the source",
+      "Creating a campaign or experience that makes an impact"],
+    "bupa":["25 to 35 year olds",
+      "Be proactive with their mental health by visiting a Mindplace clinic",
+      "Using PR and/or social media to spark action"],
+    "carrefour":["Senior customers in Carrefour regions",
+      "Have the ultimate shopping experiences with Carrefour",
+      "Using design to build inclusive retail"],
+    "cavalry":["Supporters of a charity you care about",
+      "Feel personally spoken to, and act",
+      "Building a motion design system in Cavalry that can become thousands of individual versions"],
+    "dirt-is-good":["Under 35s",
+      "Help drive modernity and cultural relevance for Persil",
+      "Creating an activation idea/reactive campaign around Arsenal\u2019s league win (or loss) this season"],
+    "elevit":["Audiences navigating fertility and pregnancy",
+      "Choose Elevit to support their journey",
+      "Using design to inform, educate and enlighten"],
+    "emina":["13-19 year old girls",
+      "Make Emina the beauty brand they proudly choose as they explore who they are and who they could become",
+      "Bringing their \u201cMade to Explore\u201d brand strategy to life"],
+    "handsome-frank":["Your dream client or agency",
+      "Discover your talent and potentially get you hired",
+      "Creating bespoke illustrations that makes you unmissable"],
+    "hsbc":["Globally connected affluent individuals, entrepreneurs, investors and professionals",
+      "Be inspired to make a professional leap, plan or action with HSBC",
+      "Inspiring them through human-made creativity"],
+    "huggies":["Parents of babies who are always on the move",
+      "Rethink the open diaper they default to",
+      "Showing how extra stretch keeps active babies comfortable on the move"],
+    "jbl":["European music lovers",
+      "See JBL as a brand with personality, influence and cool-factor",
+      "Demonstrating that bigger occasions deserve bigger sound"],
+    "monotype-adidas":["Football fans around the globe",
+      "Share in the culture, heritage and energy of football and adidas",
+      "Designing a National Team typographic identity"],
+    "msc":["Under 40s who have never been on a cruise",
+      "Discover the true value of a cruise, and book their first one",
+      "Creating a new campaign/product/service/experience that enhances the journey, from purchase to sail"],
+    "skoda":["Middle income families",
+      "Put \u0160koda on their shortlist",
+      "Making their smart, spacious and stylish features famous through an OOH campaign"],
+    "snickers":["Under 35s who don\u2019t reach for Snickers when they\u2019re hungry",
+      "Make Snickers their first pick when hunger cravings hit",
+      "Proving \u201cYou\u2019re Not You When You\u2019re Hungry\u201d in social-first channels"],
+    "suno":["16 to 24 year olds",
+      "Start turning human ideas into songs with Suno they\u2019ll actually share",
+      "Showcasing Suno as the go-to creative platform to play with music, through an idea worth sharing"],
+    "suri":["Audiences who believe in the power of purposeful design",
+      "Discover and buy new products from SURI",
+      "Designing a brand new product made from recycled brush heads"],
+    "wise":["International Students in the UK",
+      "Open a Wise account on the spot",
+      "Delivering an IRL immersion in Wise\u2019s benefits"]
+  };
+
   var T = 'assets/icon-text-16-default.svg',
       P = 'assets/icon-picture-default.svg',
       Z = 'assets/icon-zone-canvas-16-default.svg';
 
   function esc(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
 
-  function row(icon, name, note){
-    return '<li><span class="ic"><img src="'+icon+'" alt=""></span>'
-         + '<span class="d"><b>'+esc(name)+'</b><span>'+esc(note)+'</span></span></li>';
+  function summary(b){
+    var g = GTB[b.img];
+    return '<dl class="gtb">'
+      + '<div><dt>Get</dt><dd>'+esc(g[0])+'</dd></div>'
+      + '<div><dt>To</dt><dd>'+esc(g[1])+'</dd></div>'
+      + '<div><dt>By</dt><dd>'+esc(g[2])+'</dd></div>'
+      + '</dl>';
   }
 
-  function project(b){
+  function opens(b){
     if (b.ai === 'none'){
       return '<p class="noproj"><b>This brief rules out AI in the execution.</b> '
-           + 'No project is offered for it, and we would rather say so than quietly list it.</p>';
+           + 'No project is offered for it.</p>';
     }
-    var head = b.ai === 'explore'
-      ? '<p class="noproj">AI to explore only &mdash; this brief asks for the final craft in Cavalry.</p>'
-      : '';
-    return head
-      + '<p class="proj-t">What opens in First Concepts</p>'
-      + '<ul class="proj-l">'
-      + row(T, 'The brief', 'Opens as the document, never as blocks.')
-      + row(P, b.look, 'An empty gallery. What the work sits beside.')
-      + row(P, 'Reference', 'An empty gallery. Save into it with the extension.')
-      + row(T, 'Research and insight', 'An empty text block.')
-      + row(Z, b.make, 'A zone. Where the work gets built.')
-      + '</ul>';
+    return '<p class="opens">'
+      + (b.ai === 'explore' ? '<b>AI to explore only &mdash; the final craft belongs in Cavalry.</b> ' : '')
+      + 'Opens as a project holding the brief, a gallery for '+esc(b.look)+', a gallery for '
+      + 'reference, a text block for research and insight, and a zone for '+esc(b.make)+'.</p>';
   }
 
   var grid = document.getElementById('grid');
@@ -603,7 +656,7 @@ footer .inl{border-bottom:0;padding-bottom:0}
       + '<span class="nm">'+esc(b.s)+'</span><span class="ln">'+esc(b.t)+'</span></span>'
       + '<span class="chev"><img src="assets/down-small.svg" alt=""></span></span>'
       + '</button>'
-      + '<div class="card-bd" id="'+id+'" hidden>'+project(b)+'<div class="card-ft">'+ft+'</div></div>'
+      + '<div class="card-bd" id="'+id+'" hidden>'+summary(b)+opens(b)+'<div class="card-ft">'+ft+'</div></div>'
       + '</div>';
   }
   grid.innerHTML = html;
