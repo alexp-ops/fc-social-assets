@@ -160,40 +160,39 @@ h1{
 .sec .rule{flex:1;height:1px;background:var(--line);min-width:0}
 
 /* grid of briefs */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;padding-bottom:64px}
-.card{
-  background:var(--surface);border:1px solid var(--line);border-radius:8px;
-  display:flex;flex-direction:column;overflow:hidden;
-  text-decoration:none;color:inherit;position:relative;
-  transition:border-color .12s ease, box-shadow .12s ease, transform .12s ease;
-}
-.thumb{
-  aspect-ratio:16/9;width:100%;display:grid;place-items:center;padding:14px;
-  background:var(--t);border-bottom:1px solid var(--line);position:relative;
-}
-.thumb span{
-  font-family:var(--font-idea);font-weight:400;color:var(--tf);
-  font-size:clamp(14px,2.1vw,18px);line-height:1.15;letter-spacing:-0.2px;
-  text-align:center;text-wrap:balance;
-}
-.cbody{padding:13px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card .hd{display:flex;align-items:center;gap:6px;min-width:0}
-.card .hd .ic{width:20px;height:20px;display:grid;place-items:center;flex:0 0 auto}
-.card .hd .ic img{width:16px;height:16px;filter:var(--icon-filter)}
-.card .hd .nm{font-size:12px;line-height:18px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.card p{font-size:13px;line-height:1.5;margin:0;color:var(--ink)}
-.card .foot{margin-top:auto;font-size:11px;color:var(--ink-3);display:flex;align-items:center;gap:6px}
-.card.live{border-color:var(--active);box-shadow:0 0 0 3px color-mix(in srgb, var(--active) 9%, transparent)}
-.card.live:hover,.card.live:focus-visible{transform:translateY(-1px);box-shadow:0 0 0 3px color-mix(in srgb, var(--active) 16%, transparent)}
-.card.live .hd .nm{color:var(--brand)}
-.card.live .foot{color:var(--brand);font-weight:600}
-.card.soon .cbody{opacity:.6}
-.card.soon .thumb{filter:saturate(.9)}
-.card.soon .foot{color:var(--ink-3)}
-.card.noai .cbody{opacity:.78}
-.card.noai .thumb{filter:saturate(.25)}
-.card.noai .foot{color:var(--warn);font-weight:500}
-.dot-live{width:6px;height:6px;border-radius:50%;background:var(--active);flex:0 0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:14px;padding-bottom:64px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;position:relative;transition:border-color .12s ease,box-shadow .12s ease}
+.card:hover{border-color:var(--line-2)}
+.card.open{border-color:var(--active);box-shadow:0 0 0 3px color-mix(in srgb, var(--active) 12%, transparent)}
+/* the whole head is the control, so the chevron is a target and not the only one */
+.card-hd{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.card-hd:focus-visible{outline:2px solid var(--active);outline-offset:-2px}
+/* fixed light, not themed: these are third-party logos drawn for light backgrounds */
+.thumb{aspect-ratio:16/9;width:100%;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;padding:20px 22px;background:#FFFFFF;border-bottom:1px solid var(--line);overflow:hidden}
+.thumb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.card-tx{display:flex;align-items:flex-start;gap:8px;padding:12px 13px 13px}
+.card-tx .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.card-tx .nm{font-size:11.5px;line-height:15px;color:var(--ink-3);letter-spacing:.2px}
+.card-tx .ln{font-size:13px;line-height:1.45;color:var(--ink)}
+.chev{width:20px;height:20px;display:grid;place-items:center;flex:0 0 auto;transition:transform .16s ease}
+.chev img{width:16px;height:16px;filter:var(--icon-filter)}
+.card.open .chev{transform:rotate(180deg)}
+/* expanded: what the project actually contains, then the way in */
+.card-bd{border-top:1px solid var(--line);padding:13px 13px 14px}
+.proj-t{font-size:10.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-3);margin:0 0 11px}
+.proj-l{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:9px}
+.proj-l li{display:flex;gap:8px;align-items:flex-start}
+.proj-l .ic{width:18px;height:18px;display:grid;place-items:center;flex:0 0 auto}
+.proj-l .ic img{width:14px;height:14px;filter:var(--icon-filter)}
+.proj-l .d{min-width:0}
+.proj-l b{font-size:12.5px;font-weight:500;color:var(--ink);display:block}
+.proj-l span{font-size:11.5px;line-height:1.45;color:var(--ink-3);display:block;margin-top:1px}
+.noproj{font-size:12.5px;line-height:1.55;color:var(--ink-2);margin:0 0 13px}
+.noproj b{color:var(--warn);font-weight:600}
+.card-ft{display:flex;flex-direction:column;gap:8px}
+.lnk{font-size:11.5px;line-height:1.4;color:var(--ink-3);text-decoration:none;text-align:center}
+.lnk:hover{color:var(--brand)}
+.card.noai .thumb{filter:saturate(.2);opacity:.75}
 
 /* ---- brief view ---- */
 .back{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-2);text-decoration:none;padding-block:28px 0}
@@ -398,7 +397,7 @@ footer .inl{border-bottom:0;padding-bottom:0}
 
     <div class="sec">
       <h2>Briefs</h2>
-      <span id="livecount">1 of 18 built</span>
+      <span id="livecount">18 briefs</span>
       <div class="rule"></div>
     </div>
 
@@ -407,95 +406,10 @@ footer .inl{border-bottom:0;padding-bottom:0}
   </div>
 </section>
 
-<!-- ============ BRIEF ============ -->
-<section class="route" id="route-suri" hidden>
-  <div class="wrap">
-    <a class="back" href="#briefs">&larr; All briefs</a>
-
-    <div class="brief-head">
-      <p class="sponsor">SURI</p>
-      <h1>Turn old toothbrush heads into a brand new SURI product that gets design-minded audiences to discover and buy.</h1>
-      <div class="meta">
-        <span class="chip">Deadline 11 March 2027, 5pm GMT</span>
-        <span class="chip">&pound;15, or free with a short survey</span>
-        <span class="chip">Teams of up to five</span>
-        <span class="chip">18+, students and emerging creatives</span>
-      </div>
-    </div>
-
-    <div class="cols">
-      <div>
-        <div class="doc-label">
-          <span class="t">The brief</span>
-          <span class="n">&middot; as D&amp;AD wrote it</span>
-        </div>
-
-        <article class="doc">
-          <div class="doc-top">
-            <span class="fn">NBA27-SURI &mdash; New Blood Awards 2027 brief</span>
-            <span class="pg">PDF &middot; dandad.org</span>
-          </div>
-          <div class="doc-body">
-            <h2>Turn old toothbrush heads into a brand new SURI product that gets design-minded audiences to discover and buy.</h2>
-            <p>Set by SURI for the New Blood Awards 2027.</p>
-          </div>
-          <div class="doc-foot">
-            <p>Hosted by D&amp;AD, behind a free D&amp;AD account. First Concepts does not host or reproduce brief content.</p>
-            <a class="btn-doc" href="https://www.dandad.org/awards/new-blood-awards/briefs-2027" target="_blank" rel="noopener">Read the full brief at dandad.org &nbsp;&rarr;</a>
-          </div>
-        </article>
-
-      </div>
-
-      <aside>
-        <div class="panel">
-          <div class="panel-hd">
-            <h3>What opens in First Concepts</h3>
-            <p>A project with five things in it. Nothing else.</p>
-          </div>
-
-          <div class="files">
-            <div class="file first">
-              <span class="ic"><img src="assets/icon-text-16-default.svg" alt=""></span>
-              <span class="tx"><b>The brief</b><span>Opens as the document, never as blocks.</span></span>
-            </div>
-            <div class="file">
-              <span class="ic"><img src="assets/icon-text-16-default.svg" alt=""></span>
-              <span class="tx"><b>SURI's range</b><span>An empty gallery. What the product sits beside.</span></span>
-            </div>
-            <div class="file">
-              <span class="ic"><img src="assets/icon-picture-default.svg" alt=""></span>
-              <span class="tx"><b>Reference</b><span>An empty gallery. Save into it with the extension.</span></span>
-            </div>
-            <div class="file">
-              <span class="ic"><img src="assets/icon-text-16-default.svg" alt=""></span>
-              <span class="tx"><b>Research and insight</b><span>An empty text block. The submission asks for this too.</span></span>
-            </div>
-            <div class="file">
-              <span class="ic"><img src="assets/icon-zone-canvas-16-default.svg" alt=""></span>
-              <span class="tx"><b>The product</b><span>A zone. Where the concept gets built.</span></span>
-            </div>
-          </div>
-
-          <div class="thread">
-            <div class="who"><span class="orb" aria-hidden="true"></span><span>Your Creative Co-Director</span></div>
-            <q>I have the brief open. You have read it. Which part do you keep coming back to?</q>
-          </div>
-
-          <div class="panel-foot">
-            <a class="btn" href="https://app.firstconcepts.co" target="_blank" rel="noopener">Open in First Concepts &rarr;</a>
-            <a class="btn-out" href="#suri-project">Or see the project first</a>
-          </div>
-        </div>
-      </aside>
-    </div>
-  </div>
-</section>
-
 <!-- ============ PROJECT ============ -->
 <section class="route" id="route-suri-project" hidden>
   <div class="proj-bar">
-    <a class="bk" href="#suri">&larr; Brief</a>
+    <a class="bk" href="#briefs">&larr; All briefs</a>
     <span class="pname">A new product from recycled brush heads</span>
     <div class="right">
       <button class="ghost" id="dockbtn" aria-expanded="true" aria-controls="dock">Hide brief</button>
@@ -591,53 +505,127 @@ footer .inl{border-bottom:0;padding-bottom:0}
 
 <script>
 (function(){
-  var INK=["#1B1B1B","#F1F1ED"], PAPER=["#E4E4DE","#121212"], SLATE=["#2E2E2E","#F1F1ED"],
-      BLUE=["#1C3AA2","#FFFFFF"], RED=["#D9312D","#FFFFFF"], YEL=["#FACB29","#211201"], PUR=["#4C00AE","#F0EFFF"];
+  // The project each brief opens as. The brief line and sponsor name are D&AD's own
+  // listing text, verbatim. The blocks are OUR template, not a claim about the brief:
+  // every project is the same five containers, and only the two named for the brand and
+  // for the deliverable change. Nothing here paraphrases a brief we have not read.
+  // ai:"none" = the brief rules out AI in the execution, so no project is offered.
+  // ai:"explore" = AI to explore, final craft elsewhere.
+  // url: the template project in First Concepts. Point each at its real project when
+  // those exist; until then they all open the app.
+  var APP = 'https://app.firstconcepts.co';
+  var DOC = 'https://www.dandad.org/awards/new-blood-awards/briefs-2027';
 
-  // Sponsor and brief line are D&AD's own listing text, taken verbatim.
-  // ai:"none" = the brief rules out AI in the execution. ai:"explore" = AI to explore, craft the final elsewhere.
   var BRIEFS = [
-    {s:"SURI", k:INK, id:"suri", t:"Turn old toothbrush heads into a brand new SURI product that gets design-minded audiences to discover and buy."},
-    {s:"21GRAMS", k:RED, t:"Create a campaign or experience that helps boys aged 11-17 recognise harmful content at the source, before it shapes their ideas about masculinity."},
-    {s:"Bupa", k:BLUE, t:"Make mental health a habit, not an emergency. Get 25 to 35s acting early with Bupa Mindplace."},
-    {s:"Carrefour", k:PAPER, t:"Create design-led experiences that engage and improve the in-store experience for the over 65s."},
-    {s:"Cavalry by Canva", k:SLATE, ai:"explore", t:"Nobody acts on a generic ask. Build a Cavalry system that becomes thousands of personal ones."},
-    {s:"Dirt is Good x Arsenal", k:RED, t:"Dirt is Good, whatever the scoreline. Turn Arsenal's season finale into Persil's cultural moment."},
-    {s:"Elevit", k:PAPER, t:"Use design to inform, educate and enlighten those throughout their fertility and pregnancy journeys."},
-    {s:"Emina", k:PUR, t:"Bring Emina\u2019s \u201cMade to Explore\u201d brand strategy to life in a way that makes 13-19 year old girls proudly choose the brand."},
-    {s:"Global x Skoda", k:BLUE, t:"Turn \u0160koda\u2019s smart, spacious and stylish features into household knowledge for middle income families."},
-    {s:"Handsome Frank", k:PAPER, ai:"none", t:"Create a bespoke package that makes your dream client impossible to ignore you."},
-    {s:"HSBC", k:SLATE, ai:"none", t:"Inspire globally connected entrepreneurs to make their next leap with HSBC, using human creativity."},
-    {s:"Huggies", k:YEL, t:"Babies don't do keeping still. Show parents why Little Movers 360 is the diaper that keeps up."},
-    {s:"JBL", k:PAPER, ai:"none", t:"Turn JBL into a shout-worthy brand by showcasing bigger occasions deserve bigger sound."},
-    {s:"Monotype x adidas", k:INK, t:"Give a national football team a typeface fans can feel."},
-    {s:"MSC Cruises", k:BLUE, t:"Enhance the journey from purchase to sail with something new that makes under 40s want to book their first cruise."},
-    {s:"Snickers", k:YEL, t:"Hangry is a whole personality. Make Snickers the snack under 35s reach for the moment hunger hits."},
-    {s:"Suno", k:PUR, t:"Make Suno the place 16 to 24s go to play with music and turn their ideas into songs they'll share."},
-    {s:"Wise", k:PAPER, t:"Your money, your home currency, your rules. Make Wise the first account international students open."}
+    {s:"SURI", img:"suri", look:"SURI's range", make:"The product",
+     t:"Turn old toothbrush heads into a brand new SURI product that gets design-minded audiences to discover and buy.",},
+    {s:"21GRAMS", img:"21grams", look:"The content they see", make:"The campaign",
+     t:"Create a campaign or experience that helps boys aged 11-17 recognise harmful content at the source, before it shapes their ideas about masculinity."},
+    {s:"Bupa", img:"bupa", look:"Bupa Mindplace", make:"The campaign",
+     t:"Make mental health a habit, not an emergency. Get 25 to 35s acting early with Bupa Mindplace."},
+    {s:"Carrefour", img:"carrefour", look:"In store today", make:"The experience",
+     t:"Create design-led experiences that engage and improve the in-store experience for the over 65s."},
+    {s:"Cavalry by Canva", img:"cavalry", ai:"explore", look:"Cavalry in use", make:"The system",
+     t:"Nobody acts on a generic ask. Build a Cavalry system that becomes thousands of personal ones."},
+    {s:"Dirt is Good x Arsenal", img:"dirt-is-good", look:"The season", make:"The moment",
+     t:"Dirt is Good, whatever the scoreline. Turn Arsenal's season finale into Persil's cultural moment."},
+    {s:"Elevit", img:"elevit", look:"Elevit today", make:"The design",
+     t:"Use design to inform, educate and enlighten those throughout their fertility and pregnancy journeys."},
+    {s:"Emina", img:"emina", look:"Emina today", make:"The idea",
+     t:"Bring Emina\u2019s \u201cMade to Explore\u201d brand strategy to life in a way that makes 13-19 year old girls proudly choose the brand."},
+    {s:"Global x Skoda", img:"skoda", look:"\u0160koda\u2019s features", make:"The campaign",
+     t:"Turn \u0160koda\u2019s smart, spacious and stylish features into household knowledge for middle income families."},
+    {s:"Handsome Frank", img:"handsome-frank", ai:"none",
+     t:"Create a bespoke package that makes your dream client impossible to ignore you."},
+    {s:"HSBC", img:"hsbc", ai:"none",
+     t:"Inspire globally connected entrepreneurs to make their next leap with HSBC, using human creativity."},
+    {s:"Huggies", img:"huggies", look:"Little Movers 360", make:"The campaign",
+     t:"Babies don't do keeping still. Show parents why Little Movers 360 is the diaper that keeps up."},
+    {s:"JBL", img:"jbl", ai:"none",
+     t:"Turn JBL into a shout-worthy brand by showcasing bigger occasions deserve bigger sound."},
+    {s:"Monotype x adidas", img:"monotype-adidas", look:"The team", make:"The typeface",
+     t:"Give a national football team a typeface fans can feel."},
+    {s:"MSC Cruises", img:"msc", look:"The journey today", make:"The idea",
+     t:"Enhance the journey from purchase to sail with something new that makes under 40s want to book their first cruise."},
+    {s:"Snickers", img:"snickers", look:"Snickers today", make:"The campaign",
+     t:"Hangry is a whole personality. Make Snickers the snack under 35s reach for the moment hunger hits."},
+    {s:"Suno", img:"suno", look:"Suno today", make:"The idea",
+     t:"Make Suno the place 16 to 24s go to play with music and turn their ideas into songs they'll share."},
+    {s:"Wise", img:"wise", look:"Wise today", make:"The campaign",
+     t:"Your money, your home currency, your rules. Make Wise the first account international students open."}
   ];
+
+
+  var T = 'assets/icon-text-16-default.svg',
+      P = 'assets/icon-picture-default.svg',
+      Z = 'assets/icon-zone-canvas-16-default.svg';
+
+  function esc(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+
+  function row(icon, name, note){
+    return '<li><span class="ic"><img src="'+icon+'" alt=""></span>'
+         + '<span class="d"><b>'+esc(name)+'</b><span>'+esc(note)+'</span></span></li>';
+  }
+
+  function project(b){
+    if (b.ai === 'none'){
+      return '<p class="noproj"><b>This brief rules out AI in the execution.</b> '
+           + 'No project is offered for it, and we would rather say so than quietly list it.</p>';
+    }
+    var head = b.ai === 'explore'
+      ? '<p class="noproj">AI to explore only &mdash; this brief asks for the final craft in Cavalry.</p>'
+      : '';
+    return head
+      + '<p class="proj-t">What opens in First Concepts</p>'
+      + '<ul class="proj-l">'
+      + row(T, 'The brief', 'Opens as the document, never as blocks.')
+      + row(P, b.look, 'An empty gallery. What the work sits beside.')
+      + row(P, 'Reference', 'An empty gallery. Save into it with the extension.')
+      + row(T, 'Research and insight', 'An empty text block.')
+      + row(Z, b.make, 'A zone. Where the work gets built.')
+      + '</ul>';
+  }
 
   var grid = document.getElementById('grid');
   var html = '';
   for (var i=0;i<BRIEFS.length;i++){
-    var b = BRIEFS[i];
-    var live = !!b.id;
-    var cls = live ? 'live' : (b.ai === 'none' ? 'noai' : 'soon');
-    var foot = live ? '<span class="dot-live"></span>Open the brief'
-      : b.ai === 'none' ? 'This brief rules out AI. No project offered.'
-      : b.ai === 'explore' ? 'AI to explore only. Final craft in Cavalry.'
-      : 'Not built yet';
-    html += '<' + (live ? 'a href="#'+b.id+'"' : 'div') + ' class="card '+cls+'">'
-      + '<div class="thumb" style="--t:'+b.k[0]+';--tf:'+b.k[1]+'"><span>'+b.s+'</span></div>'
-      + '<div class="cbody">'
-      + '<div class="hd"><span class="ic"><img src="assets/icon-shot-16x9-default.svg" alt=""></span>'
-      + '<span class="nm">'+b.s+'</span></div>'
-      + '<p>'+b.t+'</p>'
-      + '<div class="foot">' + foot + '</div>'
-      + '</div>'
-      + '</' + (live ? 'a' : 'div') + '>';
+    var b = BRIEFS[i], id = 'b'+i, noai = (b.ai === 'none');
+    var ft = noai
+      ? '<a class="lnk" href="'+DOC+'" target="_blank" rel="noopener">Read the brief at dandad.org &rarr;</a>'
+      : '<a class="btn" href="'+(b.url||APP)+'" target="_blank" rel="noopener">Open in First Concepts &rarr;</a>'
+        + '<a class="lnk" href="'+DOC+'" target="_blank" rel="noopener">Read the brief at dandad.org &rarr;</a>';
+
+    html += '<div class="card'+(noai?' noai':'')+'">'
+      + '<button class="card-hd" type="button" aria-expanded="false" aria-controls="'+id+'">'
+      + '<span class="thumb">'
+      + '<img src="assets/briefs/'+b.img+'.webp" alt="'+esc(b.s)+'" loading="lazy" decoding="async"></span>'
+      + '<span class="card-tx"><span class="tx">'
+      + '<span class="nm">'+esc(b.s)+'</span><span class="ln">'+esc(b.t)+'</span></span>'
+      + '<span class="chev"><img src="assets/down-small.svg" alt=""></span></span>'
+      + '</button>'
+      + '<div class="card-bd" id="'+id+'" hidden>'+project(b)+'<div class="card-ft">'+ft+'</div></div>'
+      + '</div>';
   }
   grid.innerHTML = html;
+
+  // one open at a time: the grid stays scannable
+  grid.addEventListener('click', function(e){
+    var hd = e.target.closest ? e.target.closest('.card-hd') : null;
+    if (!hd) return;
+    var card = hd.parentNode, body = document.getElementById(hd.getAttribute('aria-controls'));
+    var opening = body.hidden;
+    var all = grid.querySelectorAll('.card.open');
+    for (var k=0;k<all.length;k++){
+      all[k].classList.remove('open');
+      all[k].querySelector('.card-hd').setAttribute('aria-expanded','false');
+      all[k].querySelector('.card-bd').hidden = true;
+    }
+    if (opening){
+      card.classList.add('open');
+      hd.setAttribute('aria-expanded','true');
+      body.hidden = false;
+    }
+  });
 
   // deadline
   try{
@@ -649,7 +637,7 @@ footer .inl{border-bottom:0;padding-bottom:0}
   }catch(e){}
 
   // routing
-  var ROUTES = ['briefs','suri','suri-project'];
+  var ROUTES = ['briefs','suri-project'];
   function show(){
     var h = (location.hash || '#briefs').slice(1);
     if (ROUTES.indexOf(h) === -1) h = 'briefs';
