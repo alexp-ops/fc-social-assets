@@ -161,22 +161,32 @@ h1{
 
 /* grid of briefs */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:14px;padding-bottom:64px;align-items:start}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;position:relative;transition:border-color .12s ease,box-shadow .12s ease}
-.card:hover{border-color:var(--line-2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;position:relative;transition:border-color .14s ease,box-shadow .14s ease}
 .card.open{border-color:var(--active);box-shadow:0 0 0 3px color-mix(in srgb, var(--active) 12%, transparent)}
-/* the whole head is the control, so the chevron is a target and not the only one */
+/* the whole head is the control; the More info pill is the visible affordance inside it */
 .card-hd{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .card-hd:focus-visible{outline:2px solid var(--active);outline-offset:-2px}
-/* fixed light, not themed: these are third-party logos drawn for light backgrounds */
-.thumb{aspect-ratio:16/9;width:100%;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;padding:20px 22px;background:#FFFFFF;border-bottom:1px solid var(--line);overflow:hidden}
-.thumb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
-.card-tx{display:flex;align-items:flex-start;gap:8px;padding:12px 13px 13px}
-.card-tx .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.card:has(.card-hd:hover){border-color:var(--active);box-shadow:0 2px 10px rgba(27,27,27,.07)}
+.thumb{aspect-ratio:16/9;width:100%;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;padding:20px 22px;background:#FFFFFF;border-bottom:1px solid var(--line);overflow:hidden;transition:background .14s ease}
+.thumb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;transition:transform .22s cubic-bezier(.2,.7,.3,1)}
+.card-hd:hover .thumb{background:#FAFAFA}
+.card-hd:hover .thumb img{transform:scale(1.045)}
+.card-tx{display:flex;flex-direction:column;gap:6px;padding:12px 13px 13px}
 .card-tx .nm{font-size:11.5px;line-height:15px;color:var(--ink-3);letter-spacing:.2px}
 .card-tx .ln{font-size:13px;line-height:1.45;color:var(--ink)}
-.chev{width:20px;height:20px;display:grid;place-items:center;flex:0 0 auto;transition:transform .16s ease}
-.chev img{width:16px;height:16px;filter:var(--icon-filter)}
-.card.open .chev{transform:rotate(180deg)}
+/* the expand control, said out loud */
+.more{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin-top:3px;
+  border:1px solid var(--line-2);border-radius:999px;padding:5px 9px 5px 12px;
+  font-size:11.5px;font-weight:500;letter-spacing:-0.05px;color:var(--ink-2);
+  transition:background .14s ease,border-color .14s ease,color .14s ease}
+.card-hd:hover .more{background:var(--brand);border-color:var(--brand);color:#fff}
+.card.open .more{background:var(--brand);border-color:var(--brand);color:#fff}
+.more .chev{width:14px;height:14px;display:block;filter:var(--icon-filter);transition:transform .16s ease}
+.card-hd:hover .more .chev,.card.open .more .chev{filter:brightness(0) invert(1)}
+.card.open .more .chev{transform:rotate(180deg)}
+.more .less{display:none}
+.card.open .more .lbl{display:none}
+.card.open .more .less{display:inline}
 /* expanded: what the project actually contains, then the way in */
 .card-bd{border-top:1px solid var(--line);padding:13px 13px 14px}
 .gtb{margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:9px}
@@ -631,9 +641,10 @@ footer .inl{border-bottom:0;padding-bottom:0}
       + '<button class="card-hd" type="button" aria-expanded="false" aria-controls="'+id+'">'
       + '<span class="thumb">'
       + '<img src="assets/briefs/'+b.img+'.webp" alt="'+esc(b.s)+'" loading="lazy" decoding="async"></span>'
-      + '<span class="card-tx"><span class="tx">'
-      + '<span class="nm">'+esc(b.s)+'</span><span class="ln">'+esc(b.t)+'</span></span>'
-      + '<span class="chev"><img src="assets/down-small.svg" alt=""></span></span>'
+      + '<span class="card-tx">'
+      + '<span class="nm">'+esc(b.s)+'</span><span class="ln">'+esc(b.t)+'</span>'
+      + '<span class="more"><span class="lbl">More info</span><span class="less">Close</span>'
+      + '<img class="chev" src="assets/down-small.svg" alt=""></span></span>'
       + '</button>'
       + '<div class="card-bd" id="'+id+'" hidden>'+summary(b)+opens(b)+'<div class="card-ft">'+ft+'</div></div>'
       + '</div>';
