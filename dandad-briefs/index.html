@@ -198,6 +198,7 @@ h1{
 .card.open .ln{display:none}
 .note{font-size:11.5px;line-height:1.5;color:var(--warn);font-weight:500;margin:11px 0 0}
 .card-ft{display:flex;flex-direction:column;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.cost{font-size:11px;line-height:1.4;color:var(--ink-3);text-align:center;margin:-2px 0 0}
 .lnk{font-size:11.5px;line-height:1.4;color:var(--ink-3);text-decoration:none;text-align:center}
 .lnk:hover{color:var(--brand)}
 
@@ -521,6 +522,13 @@ footer .inl{border-bottom:0;padding-bottom:0}
   // url: the template project in First Concepts. Point each at its real project when
   // those exist; until then they all open the app.
   var APP = 'https://app.firstconcepts.co';
+  // Tagged so sign-ups can be traced back to the brief that drove them. Verified that
+  // the /import/ route ignores these and renders unchanged.
+  function tag(url, slug){
+    return url + (url.indexOf('?') > -1 ? '&' : '?')
+      + 'utm_source=dandad-briefs&utm_medium=referral&utm_campaign=new-blood-2027'
+      + '&utm_content=' + slug;
+  }
   var DOC = 'https://www.dandad.org/awards/new-blood-awards/briefs-2027';
 
   var BRIEFS = [
@@ -634,8 +642,10 @@ footer .inl{border-bottom:0;padding-bottom:0}
   for (var i=0;i<BRIEFS.length;i++){
     var b = BRIEFS[i], id = 'b'+i;
     // only a brief with its own template project can promise the project
-    var ft = '<a class="btn" href="'+(b.url||APP)+'" target="_blank" rel="noopener">'
+    var ft = '<a class="btn" href="'+tag(b.url||APP, b.img)+'" target="_blank" rel="noopener">'
         + (b.url ? 'Open this project in First Concepts' : 'Open in First Concepts') + ' &rarr;</a>'
+      // says what the click costs before it is made, so the sign-up screen is no surprise
+      + (b.url ? '<p class="cost">Free. The project copies into your own workspace.</p>' : '')
       + '<a class="lnk" href="'+DOC+'" target="_blank" rel="noopener">Read the brief at dandad.org &rarr;</a>';
 
     html += '<div class="card">'
