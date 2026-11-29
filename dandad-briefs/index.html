@@ -185,12 +185,9 @@ h1{
 .gtb dd{margin:0;font-size:12.5px;line-height:1.45;color:var(--ink)}
 .opens{font-size:11.5px;line-height:1.5;color:var(--ink-3);margin:0 0 13px;padding-top:11px;border-top:1px solid var(--line)}
 .opens b{color:var(--warn);font-weight:600}
-.noproj{font-size:12px;line-height:1.5;color:var(--ink-3);margin:0 0 13px;padding-top:11px;border-top:1px solid var(--line)}
-.noproj b{color:var(--warn);font-weight:600}
 .card-ft{display:flex;flex-direction:column;gap:8px}
 .lnk{font-size:11.5px;line-height:1.4;color:var(--ink-3);text-decoration:none;text-align:center}
 .lnk:hover{color:var(--brand)}
-.card.noai .thumb{filter:saturate(.2);opacity:.75}
 
 /* ---- brief view ---- */
 .back{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-2);text-decoration:none;padding-block:28px 0}
@@ -389,13 +386,13 @@ footer .inl{border-bottom:0;padding-bottom:0}
   <div class="wrap">
     <div class="hero">
       <p class="eyebrow">New Blood Awards 2027</p>
-      <h1>Eighteen briefs. One place to think.</h1>
+      <h1>Fifteen briefs. One place to think.</h1>
       <p class="lede">Pick a brief. It opens in <a class="inl" href="https://app.firstconcepts.co" target="_blank" rel="noopener">First Concepts</a> as a workspace with the brief already in it, whole. Then the canvas is yours.</p>
     </div>
 
     <div class="sec">
       <h2>Briefs</h2>
-      <span id="livecount">18 briefs</span>
+      <span id="livecount">15 briefs</span>
       <div class="rule"></div>
     </div>
 
@@ -516,6 +513,7 @@ footer .inl{border-bottom:0;padding-bottom:0}
 
   var BRIEFS = [
     {s:"SURI", img:"suri", look:"SURI's range", make:"The product",
+     url:"https://app.firstconcepts.co/import/fci_4Y90eZukqSEbqP1WMg1x_1Gk1S80g79i8kKDgw5YZn8",
      t:"Turn old toothbrush heads into a brand new SURI product that gets design-minded audiences to discover and buy.",},
     {s:"21GRAMS", img:"21grams", look:"The content they see", make:"The campaign",
      t:"Create a campaign or experience that helps boys aged 11-17 recognise harmful content at the source, before it shapes their ideas about masculinity."},
@@ -533,14 +531,8 @@ footer .inl{border-bottom:0;padding-bottom:0}
      t:"Bring Emina\u2019s \u201cMade to Explore\u201d brand strategy to life in a way that makes 13-19 year old girls proudly choose the brand."},
     {s:"Global x Skoda", img:"skoda", look:"\u0160koda\u2019s features", make:"The campaign",
      t:"Turn \u0160koda\u2019s smart, spacious and stylish features into household knowledge for middle income families."},
-    {s:"Handsome Frank", img:"handsome-frank", ai:"none",
-     t:"Create a bespoke package that makes your dream client impossible to ignore you."},
-    {s:"HSBC", img:"hsbc", ai:"none",
-     t:"Inspire globally connected entrepreneurs to make their next leap with HSBC, using human creativity."},
     {s:"Huggies", img:"huggies", look:"Little Movers 360", make:"The campaign",
      t:"Babies don't do keeping still. Show parents why Little Movers 360 is the diaper that keeps up."},
-    {s:"JBL", img:"jbl", ai:"none",
-     t:"Turn JBL into a shout-worthy brand by showcasing bigger occasions deserve bigger sound."},
     {s:"Monotype x adidas", img:"monotype-adidas", look:"The team", make:"The typeface",
      t:"Give a national football team a typeface fans can feel."},
     {s:"MSC Cruises", img:"msc", look:"The journey today", make:"The idea",
@@ -578,18 +570,9 @@ footer .inl{border-bottom:0;padding-bottom:0}
     "emina":["13-19 year old girls",
       "Make Emina the beauty brand they proudly choose as they explore who they are and who they could become",
       "Bringing their \u201cMade to Explore\u201d brand strategy to life"],
-    "handsome-frank":["Your dream client or agency",
-      "Discover your talent and potentially get you hired",
-      "Creating bespoke illustrations that makes you unmissable"],
-    "hsbc":["Globally connected affluent individuals, entrepreneurs, investors and professionals",
-      "Be inspired to make a professional leap, plan or action with HSBC",
-      "Inspiring them through human-made creativity"],
     "huggies":["Parents of babies who are always on the move",
       "Rethink the open diaper they default to",
       "Showing how extra stretch keeps active babies comfortable on the move"],
-    "jbl":["European music lovers",
-      "See JBL as a brand with personality, influence and cool-factor",
-      "Demonstrating that bigger occasions deserve bigger sound"],
     "monotype-adidas":["Football fans around the globe",
       "Share in the culture, heritage and energy of football and adidas",
       "Designing a National Team typographic identity"],
@@ -629,10 +612,6 @@ footer .inl{border-bottom:0;padding-bottom:0}
   }
 
   function opens(b){
-    if (b.ai === 'none'){
-      return '<p class="noproj"><b>This brief rules out AI in the execution.</b> '
-           + 'No project is offered for it.</p>';
-    }
     return '<p class="opens">'
       + (b.ai === 'explore' ? '<b>AI to explore only &mdash; the final craft belongs in Cavalry.</b> ' : '')
       + 'Opens as a project holding the brief, a gallery for '+esc(b.look)+', a gallery for '
@@ -642,13 +621,13 @@ footer .inl{border-bottom:0;padding-bottom:0}
   var grid = document.getElementById('grid');
   var html = '';
   for (var i=0;i<BRIEFS.length;i++){
-    var b = BRIEFS[i], id = 'b'+i, noai = (b.ai === 'none');
-    var ft = noai
-      ? '<a class="lnk" href="'+DOC+'" target="_blank" rel="noopener">Read the brief at dandad.org &rarr;</a>'
-      : '<a class="btn" href="'+(b.url||APP)+'" target="_blank" rel="noopener">Open in First Concepts &rarr;</a>'
-        + '<a class="lnk" href="'+DOC+'" target="_blank" rel="noopener">Read the brief at dandad.org &rarr;</a>';
+    var b = BRIEFS[i], id = 'b'+i;
+    // only a brief with its own template project can promise the project
+    var ft = '<a class="btn" href="'+(b.url||APP)+'" target="_blank" rel="noopener">'
+        + (b.url ? 'Open this project in First Concepts' : 'Open in First Concepts') + ' &rarr;</a>'
+      + '<a class="lnk" href="'+DOC+'" target="_blank" rel="noopener">Read the brief at dandad.org &rarr;</a>';
 
-    html += '<div class="card'+(noai?' noai':'')+'">'
+    html += '<div class="card">'
       + '<button class="card-hd" type="button" aria-expanded="false" aria-controls="'+id+'">'
       + '<span class="thumb">'
       + '<img src="assets/briefs/'+b.img+'.webp" alt="'+esc(b.s)+'" loading="lazy" decoding="async"></span>'
