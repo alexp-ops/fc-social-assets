@@ -200,6 +200,28 @@ h1{
 .card-ft{display:flex;flex-direction:column;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
 .cost{font-size:11px;line-height:1.4;color:var(--ink-3);text-align:center;margin:-2px 0 0}
 .lnk{font-size:11.5px;line-height:1.4;color:var(--ink-3);text-decoration:none;text-align:center}
+/* The reader: D&AD's own brief page, opened in a drawer over this one rather than taken away
+   from it. Their page loads in full, with their nav and their sign-up, so the visit counts as
+   theirs. The frame is only built on the first open, so nothing hits their servers until
+   somebody asks for it. (dandad.org sends x-frame-options ALLOW-FROM, a directive no current
+   browser honours, so the frame is permitted; the fallback below covers it if that changes.) */
+.rd-veil{position:fixed;inset:0;background:rgba(27,27,27,.38);opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:40}
+.rd-veil.on{opacity:1;pointer-events:auto}
+.rd{position:fixed;left:0;right:0;bottom:0;height:min(82vh,900px);background:var(--surface);border-top:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -10px 40px rgba(27,27,27,.18);transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.7,.3,1);z-index:41;display:flex;flex-direction:column}
+.rd.on{transform:translateY(0)}
+.rd-top{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.rd-grab{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:4px;background:var(--line-2)}
+.rd-t{font-size:12.5px;font-weight:500;letter-spacing:-0.1px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-sub{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.rd-act{margin-left:auto;display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.rd-out{font-size:11.5px;font-weight:500;letter-spacing:-0.1px;color:var(--brand);text-decoration:none;border:1px solid var(--line-2);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.rd-out:hover{border-color:var(--brand)}
+.rd-x{width:28px;height:28px;border:0;background:none;color:var(--ink-2);font-size:19px;line-height:1;cursor:pointer;border-radius:8px;flex:0 0 auto}
+.rd-x:hover{background:var(--tile);color:var(--ink)}
+.rd-body{flex:1;min-height:0;position:relative;background:#FFFFFF}
+.rd-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.rd-wait{position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;color:var(--ink-3)}
+@media (max-width:620px){.rd{height:92vh}.rd-sub{display:none}}
 .lnk:hover{color:var(--brand)}
 
 /* ---- brief view ---- */
@@ -504,6 +526,20 @@ footer .inl{border-bottom:0;padding-bottom:0}
 
 </main>
 
+<div class="rd-veil" id="rdveil" hidden></div>
+<aside class="rd" id="rd" role="dialog" aria-modal="true" aria-label="The brief at dandad.org" hidden>
+  <span class="rd-grab" aria-hidden="true"></span>
+  <div class="rd-top">
+    <span class="rd-t">New Blood briefs 2027</span>
+    <span class="rd-sub">&middot; dandad.org</span>
+    <span class="rd-act">
+      <a class="rd-out" id="rdout" href="https://www.dandad.org/awards/new-blood-awards/briefs-2027" target="_blank" rel="noopener">Open at dandad.org &rarr;</a>
+      <button class="rd-x" id="rdx" type="button" aria-label="Close">&times;</button>
+    </span>
+  </div>
+  <div class="rd-body" id="rdbody"><p class="rd-wait">Loading dandad.org&hellip;</p></div>
+</aside>
+
 <footer>
   <div class="wrap fin">
     <p>Brief list, titles and dates from dandad.org, November 2026. Deadline 11 March 2027, 17:00 GMT. A First Concepts prototype, not affiliated with D&amp;AD.</p>
@@ -704,6 +740,49 @@ footer .inl{border-bottom:0;padding-bottom:0}
   }
   window.addEventListener('hashchange', show);
   show();
+
+  // The brief reader. The card links keep their href and target, so with no JS they still open
+  // dandad.org in a tab; this only intercepts the click when it can do something better.
+  var rd = document.getElementById('rd'), rdVeil = document.getElementById('rdveil'),
+      rdBody = document.getElementById('rdbody'), rdLast = null, rdBuilt = false;
+
+  function rdOpen(){
+    rd.hidden = false; rdVeil.hidden = false;
+    if (!rdBuilt){
+      rdBuilt = true;
+      var f = document.createElement('iframe');
+      f.setAttribute('title', 'New Blood briefs 2027 at dandad.org');
+      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      f.setAttribute('loading', 'lazy');
+      f.src = DOC;
+      // If their page refuses to frame, the body stays empty: send people out instead.
+      f.addEventListener('load', function(){ var w = rdBody.querySelector('.rd-wait'); if (w) w.remove(); });
+      rdBody.appendChild(f);
+      setTimeout(function(){
+        var w = rdBody.querySelector('.rd-wait');
+        if (w) w.innerHTML = 'This brief opens on their site. <a class="inl" href="' + DOC + '" target="_blank" rel="noopener">Open at dandad.org &rarr;</a>';
+      }, 6000);
+    }
+    requestAnimationFrame(function(){ rd.classList.add('on'); rdVeil.classList.add('on'); });
+    document.body.style.overflow = 'hidden';
+    document.getElementById('rdx').focus();
+  }
+  function rdClose(){
+    rd.classList.remove('on'); rdVeil.classList.remove('on');
+    document.body.style.overflow = '';
+    setTimeout(function(){ if (!rd.classList.contains('on')){ rd.hidden = true; rdVeil.hidden = true; } }, 280);
+    if (rdLast) rdLast.focus();
+  }
+  document.getElementById('rdx').addEventListener('click', rdClose);
+  rdVeil.addEventListener('click', rdClose);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && rd.classList.contains('on')) rdClose(); });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a.lnk') : null;
+    if (!a || a.getAttribute('href') !== DOC) return;
+    e.preventDefault();
+    rdLast = a;
+    rdOpen();
+  });
 
   // the brief dock is always one click away
   var stage = document.getElementById('stage');
