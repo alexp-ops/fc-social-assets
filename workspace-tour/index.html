@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>A tour of the workspace</title>
+<meta property="og:title" content="A tour of the workspace">
+<meta property="og:description" content="What everything on a First Concepts canvas is, in 31 seconds.">
+<meta property="og:image" content="poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Averia+Serif+Libre:wght@400&display=swap">
+<style>
+/* Brand tokens mirror theme.colors.marketing. Averia carries the idea, Inter carries the facts. */
+:root{
+  --paper:#F1F1ED;
+  --surface:#FFFFFF;
+  --ink:#121212;
+  --ink-2:#606060;
+  --ink-3:#8A8A8A;
+  --line:#E8E8E8;
+  --line-2:#D4D4D0;
+  --brand:#4C00AE;
+  --active:#5B16C4;
+  --dot:#C6C6C6;
+}
+:root[data-theme="dark"]{
+  --paper:#121212; --surface:#1B1B1B; --ink:#F1F1ED; --ink-2:#A8A8A8; --ink-3:#7A7A7A;
+  --line:#2E2E2E; --line-2:#3A3A3A; --brand:#C9A6FF; --active:#E0C9FF; --dot:#2A2A2A;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#121212; --surface:#1B1B1B; --ink:#F1F1ED; --ink-2:#A8A8A8; --ink-3:#7A7A7A;
+    --line:#2E2E2E; --line-2:#3A3A3A; --brand:#C9A6FF; --active:#E0C9FF; --dot:#2A2A2A;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background-color:var(--paper);
+  background-image:radial-gradient(var(--dot) 1.5px, transparent 1.5px);
+  background-size:38px 38px;
+  background-position:-19px -19px;
+  color:var(--ink);
+  font-family:Inter,-apple-system,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+
+header{border-bottom:1px solid var(--line);background:color-mix(in srgb, var(--paper) 86%, transparent);backdrop-filter:blur(8px);position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;gap:12px;height:52px}
+.logo{display:flex;align-items:center;flex:0 0 auto}
+.logo img{height:17px;width:auto;display:block}
+.logo .w{display:none}
+:root[data-theme="dark"] .logo .b{display:none}
+:root[data-theme="dark"] .logo .w{display:block}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .logo .b{display:none}
+  :root:not([data-theme="light"]) .logo .w{display:block}
+}
+.bar-div{width:1px;height:18px;background:var(--line-2)}
+.bar-title{font-size:12.5px;font-weight:500;letter-spacing:-0.1px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.prod{font-size:12px;font-weight:500;letter-spacing:-0.1px;color:var(--brand);text-decoration:none;border:1px solid var(--line-2);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.prod:hover{border-color:var(--brand)}
+
+.hero{padding-block:48px 24px;max-width:760px}
+h1{font-family:'Averia Serif Libre',Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,60px);line-height:1.04;letter-spacing:-0.02em;margin:0 0 14px}
+.lede{font-size:16px;line-height:1.6;color:var(--ink-2);margin:0;max-width:60ch}
+
+.player{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);box-shadow:0 8px 28px rgba(27,27,27,.06)}
+video{display:block;width:100%;height:auto;background:var(--surface)}
+
+.stops{padding-block:34px 10px}
+.stops h2{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.grid li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:13px 14px}
+.grid b{display:block;font-family:'Averia Serif Libre',Georgia,serif;font-weight:400;font-size:19px;letter-spacing:-0.01em;margin-bottom:4px}
+.grid span{display:block;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+
+.cta{padding-block:30px 56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-size:13.5px;font-weight:500;letter-spacing:-0.1px;border-radius:8px;padding:11px 18px}
+:root[data-theme="dark"] .btn{color:#1F0050}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#1F0050}}
+.btn:hover{background:var(--active)}
+.cta small{font-size:12px;color:var(--ink-3)}
+
+footer{border-top:1px solid var(--line);margin-top:10px}
+.fin{padding-block:22px 30px;font-size:11.5px;line-height:1.6;color:var(--ink-3)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <span class="logo">
+      <img class="b" src="assets/fc-logo-black.svg" alt="First Concepts">
+      <img class="w" src="assets/fc-logo-white.svg" alt="First Concepts">
+    </span>
+    <span class="bar-div" aria-hidden="true"></span>
+    <span class="bar-title">A tour of the workspace</span>
+    <span class="bar-right">
+      <a class="prod" href="https://app.firstconcepts.co?utm_source=workspace-tour&amp;utm_medium=referral&amp;utm_campaign=workspace-tour" target="_blank" rel="noopener">app.firstconcepts.co &rarr;</a>
+    </span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>A tour of the workspace.</h1>
+    <p class="lede">What everything on the canvas is, and what each part is for. Thirty-one seconds, no sound.</p>
+  </div>
+
+  <div class="player">
+    <video src="tour-16x9.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video>
+  </div>
+
+  <section class="stops">
+    <h2>What it covers</h2>
+    <ul class="grid">
+      <li><b>One canvas</b><span>Your brief, your reference and your work, side by side.</span></li>
+      <li><b>The brief</b><span>Kept whole, the way it was written.</span></li>
+      <li><b>Galleries</b><span>Everything you collect, in one block.</span></li>
+      <li><b>Zones</b><span>Where the work gets built.</span></li>
+      <li><b>Objects</b><span>A character or a place you reuse in every shot.</span></li>
+      <li><b>Styles</b><span>Set the look once and every shot follows it.</span></li>
+      <li><b>Scene breakdown</b><span>Hand it a written idea and get the shots back.</span></li>
+      <li><b>Your Creative Co-Director</b><span>Ask it to break the brief down, or push an idea further.</span></li>
+    </ul>
+  </section>
+
+  <div class="cta">
+    <a class="btn" href="https://app.firstconcepts.co?utm_source=workspace-tour&amp;utm_medium=referral&amp;utm_campaign=workspace-tour" target="_blank" rel="noopener">Open First Concepts &rarr;</a>
+    <small>Free to start.</small>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap fin">
+    Every element in the film is the product&rsquo;s own interface, built from the First Concepts design system. Made in Remotion.
+  </div>
+</footer>
+
+</body>
+</html>
